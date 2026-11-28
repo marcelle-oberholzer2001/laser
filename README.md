@@ -29,7 +29,7 @@ Everything you'd normally change is in **`site-data.js`**:
 
 Put photos in the `images` folder with these names and they appear automatically:
 
-- **Home slideshow:** `images/slides/hair.jpg`, `skin.jpg`, `tattoo.jpg` and `pmu.jpg`, one per slide. Each photo shows on the right and fades into the sand background on the left, so a portrait-style photo with the subject in the middle or on the right works best (about 1600px wide). Until a photo is added, the slide shows the studio photo.
+- **Home slideshow:** `images/slides/hair.jpg`, `skin.jpg`, `tattoo.jpg` and `pmu.jpg`, one per slide. Use wide landscape photos, about 2000px across. Until a photo is added, each slide shows a free stock photo from Unsplash (loaded from unsplash.com; free for commercial use). The photo fills the whole slide behind the text, so keep the main subject towards the middle or right.
 - `studio.jpg`: next to "Where smooth skin begins".
 - `treatment.jpg`: next to "Book your appointment".
 

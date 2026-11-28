@@ -414,31 +414,28 @@ ul.dots li::marker { color: var(--charcoal); }
 article.t-card:hover { transform: none; border-color: var(--line); }
 
 /* ── Home slideshow ─────────────────────────────────────────
-   Slides sit on top of each other and cross-fade. Text on the left over sand,
-   photo on the right fading into the sand. */
-.slider { position: relative; overflow: hidden; background: var(--greige); }
+   One full-width photo per treatment, with the text on a soft espresso shade on the left.
+   Slides sit on top of each other and cross-fade. */
+.slider { position: relative; overflow: hidden; background: var(--charcoal); color: var(--white); }
 .slides { display: grid; }
 .slide {
   grid-area: 1 / 1; position: relative; display: flex; align-items: center;
-  min-height: min(78vh, 680px); padding: 4rem 0 6.5rem;
+  min-height: min(80vh, 720px); padding: 5rem 0 7rem;
   opacity: 0; visibility: hidden; transition: opacity .9s ease, visibility 0s linear .9s;
 }
 .slide.is-active { opacity: 1; visibility: visible; z-index: 1; transition: opacity .9s ease; }
 .slide-inner { position: relative; z-index: 2; }
-.slide-text { max-width: 540px; }
-.slide-text > p:not(.eyebrow) { color: var(--muted); font-size: 1.05rem; max-width: 470px; }
-.slide-title { font-size: clamp(2.6rem, 6.4vw, 4.6rem); font-weight: 400; text-transform: uppercase; letter-spacing: .03em; }
-.slide-photo { position: absolute; top: 0; right: 0; bottom: 0; width: 54%; margin: 0; overflow: hidden; background: linear-gradient(135deg, #e6dacd, #cdb9a7); }
+.slide-text { max-width: 600px; }
+.slide-text .eyebrow { color: var(--accent-soft); }
+.slide-text .script { color: var(--accent-soft); }
+.slide-text > p:not(.eyebrow) { color: rgba(255, 252, 248, .88); font-size: 1.08rem; max-width: 480px; }
+.slide-title { font-size: clamp(2.6rem, 6.4vw, 4.8rem); font-weight: 400; text-transform: uppercase; letter-spacing: .03em; color: var(--white); }
+.slide-photo { position: absolute; inset: 0; margin: 0; overflow: hidden; background: linear-gradient(135deg, #6b5446, #2b211e); }
 .slide-photo img { width: 100%; height: 100%; object-fit: cover; display: block; transform: scale(1.06); transition: transform 7s ease-out; }
 .slide.is-active .slide-photo img { transform: scale(1); }
 .slide-photo::before {
-  content: ""; position: absolute; inset: 0 auto 0 0; width: 45%; z-index: 1;
-  background: linear-gradient(90deg, var(--greige), rgba(236, 227, 216, 0));
-}
-.slide[data-mark]::after {
-  content: attr(data-mark); position: absolute; right: -.04em; bottom: -.2em; z-index: 1; pointer-events: none; white-space: nowrap;
-  font: 400 clamp(6rem, 17vw, 14rem)/1 var(--serif); text-transform: uppercase; letter-spacing: .02em;
-  color: rgba(255, 252, 248, .55);
+  content: ""; position: absolute; inset: 0; z-index: 1;
+  background: linear-gradient(90deg, rgba(43, 33, 30, .82) 0%, rgba(43, 33, 30, .55) 42%, rgba(43, 33, 30, .12) 75%, rgba(43, 33, 30, 0) 100%);
 }
 .slider-ui {
   position: absolute; left: 0; right: 0; bottom: 1.8rem; z-index: 3;
@@ -447,23 +444,20 @@ article.t-card:hover { transform: none; border-color: var(--line); }
 .slider-ui > * { pointer-events: auto; }
 .slider-dots { display: flex; gap: .5rem; }
 .slider-dots button { width: 34px; padding: 12px 0; background: none; border: 0; cursor: pointer; transition: width .3s; }
-.slider-dots button::before { content: ""; display: block; height: 3px; border-radius: 3px; background: rgba(43, 33, 30, .22); transition: background .3s; }
+.slider-dots button::before { content: ""; display: block; height: 3px; border-radius: 3px; background: rgba(255, 252, 248, .4); transition: background .3s; }
 .slider-dots button[aria-current="true"] { width: 56px; }
-.slider-dots button[aria-current="true"]::before { background: var(--accent); }
+.slider-dots button[aria-current="true"]::before { background: var(--white); }
 .slider-arrows { display: flex; gap: .6rem; }
 .slider-arrows button {
-  width: 48px; height: 48px; border-radius: 50%; border: 1px solid rgba(43, 33, 30, .5);
-  background: rgba(255, 252, 248, .75); color: var(--ink); font: 300 1.6rem/1 var(--sans); cursor: pointer;
+  width: 48px; height: 48px; border-radius: 50%; border: 1px solid rgba(255, 252, 248, .6);
+  background: rgba(43, 33, 30, .25); color: var(--white); font: 300 1.6rem/1 var(--sans); cursor: pointer;
   display: grid; place-items: center; padding: 0 0 .15em; transition: background .2s, color .2s;
 }
-.slider-arrows button:hover { background: var(--charcoal); color: var(--white); border-color: var(--charcoal); }
+.slider-arrows button:hover { background: var(--white); color: var(--ink); border-color: var(--white); }
 @media (max-width: 860px) {
-  /* Phones: photo on top, text underneath */
-  .slide { flex-direction: column; align-items: stretch; min-height: 0; padding: 0 0 5.5rem; }
-  .slide-photo { position: relative; order: -1; width: 100%; height: 44vh; min-height: 240px; }
-  .slide-photo::before { inset: auto 0 0 0; width: auto; height: 40%; background: linear-gradient(0deg, var(--greige), rgba(236, 227, 216, 0)); }
-  .slide-inner { padding-top: 1.4rem; }
-  .slide[data-mark]::after { font-size: clamp(4.5rem, 24vw, 7rem); bottom: auto; top: calc(44vh - .9em); }
+  /* Phones: photo fills the slide, text sits at the bottom on a darker shade */
+  .slide { align-items: flex-end; min-height: min(86vh, 680px); padding: 3rem 0 5.5rem; }
+  .slide-photo::before { background: linear-gradient(0deg, rgba(43, 33, 30, .9) 0%, rgba(43, 33, 30, .6) 45%, rgba(43, 33, 30, .1) 80%); }
   .slider-ui { bottom: 1.2rem; }
   .slider-arrows button { width: 42px; height: 42px; }
 }
