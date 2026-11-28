@@ -29,7 +29,7 @@ Everything you'd normally change is in **`site-data.js`**:
 
 Put photos in the `images` folder with these names and they appear automatically:
 
-- `hero.jpg`: the large dark banner at the top (shown behind a dark overlay, so any well-lit photo works). Wide, about 2000px.
+- `hero.jpg`: the banner at the top of the home page. It shows on the right and fades into the sand background on the left, so a photo with the subject on the right works best. Wide, about 2000px.
 - `studio.jpg`: next to "Where smooth skin begins".
 - `treatment.jpg`: next to "Book your appointment".
 
