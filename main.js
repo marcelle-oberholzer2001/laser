@@ -25,6 +25,46 @@
     })
   );
 
+  // ── Home slideshow: one slide per treatment ─────────────────
+  // Changes every 6 seconds, pauses while hovered or focused, and can be swiped on phones.
+  // People who turn off animations in their device settings get no automatic changes.
+  if ($(".slider")) {
+    const slides = $$(".slide");
+    const dots = $$(".slider-dots button");
+    const reduceMotion = matchMedia("(prefers-reduced-motion: reduce)").matches;
+    let current = 0, timer = null;
+    const go = (n) => {
+      current = (n + slides.length) % slides.length;
+      slides.forEach((s, k) => {
+        const on = k === current;
+        s.classList.toggle("is-active", on);
+        s.setAttribute("aria-hidden", String(!on));
+        s.inert = !on;
+      });
+      dots.forEach((d, k) => d.setAttribute("aria-current", String(k === current)));
+    };
+    const stop = () => { clearInterval(timer); timer = null; };
+    const start = () => { stop(); if (!reduceMotion) timer = setInterval(() => go(current + 1), 6000); };
+    const slider = $(".slider");
+    $(".slider-prev").addEventListener("click", () => { go(current - 1); start(); });
+    $(".slider-next").addEventListener("click", () => { go(current + 1); start(); });
+    dots.forEach((d, k) => d.addEventListener("click", () => { go(k); start(); }));
+    slider.addEventListener("mouseenter", stop);
+    slider.addEventListener("mouseleave", start);
+    slider.addEventListener("focusin", stop);
+    slider.addEventListener("focusout", (e) => { if (!slider.contains(e.relatedTarget)) start(); });
+    let touchX = null;
+    slider.addEventListener("touchstart", (e) => { touchX = e.touches[0].clientX; stop(); }, { passive: true });
+    slider.addEventListener("touchend", (e) => {
+      const dx = e.changedTouches[0].clientX - touchX;
+      if (Math.abs(dx) > 50) go(current + (dx < 0 ? 1 : -1));
+      touchX = null;
+      start();
+    });
+    go(0);
+    start();
+  }
+
   // Discounts
   const round10 = (n) => Math.round(n / 10) * 10;
   const tierFor = (table, n) => {

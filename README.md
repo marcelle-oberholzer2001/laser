@@ -6,9 +6,9 @@ Static site for Laser at Bloom (laser hair removal, tattoo & PMU removal, skin a
 
 | File | Page |
 |---|---|
-| `index.html` | Home: intro, treatment cards, reviews, booking |
+| `index.html` | Home: treatment slideshow, intro, treatment cards, reviews, booking |
 | `treatments.html` | Treatments overview (cards linking to each treatment) |
-| `laser-hair-removal.html`, `black-diamond.html`, `tattoo-removal.html`, `pmu-removal.html` | One page per treatment, under "Treatments" in the menu |
+| `laser-hair-removal.html`, `skin-treatments.html`, `tattoo-removal.html`, `pmu-removal.html` | One page per treatment, under "Treatments" in the menu |
 | `pricelist.html` | All prices (tabs) and the package builder |
 | `aftercare.html`, `faq.html`, `contact.html` | Aftercare, FAQ, contact and map |
 
@@ -29,7 +29,7 @@ Everything you'd normally change is in **`site-data.js`**:
 
 Put photos in the `images` folder with these names and they appear automatically:
 
-- `hero.jpg`: the banner at the top of the home page. It shows on the right and fades into the sand background on the left, so a photo with the subject on the right works best. Wide, about 2000px.
+- **Home slideshow:** `images/slides/hair.jpg`, `skin.jpg`, `tattoo.jpg` and `pmu.jpg`, one per slide. Each photo shows on the right and fades into the sand background on the left, so a portrait-style photo with the subject in the middle or on the right works best (about 1600px wide). Until a photo is added, the slide shows the studio photo.
 - `studio.jpg`: next to "Where smooth skin begins".
 - `treatment.jpg`: next to "Book your appointment".
 

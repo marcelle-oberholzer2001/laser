@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Laser at Bloom — Laser Hair Removal, Tattoo Removal &amp; Skin Treatments in SilverLakes, Pretoria</title>
-  <meta name="description" content="Laser hair removal for ladies and gentlemen, the Black Diamond laser facial, laser tattoo and PMU removal at Bloom, SilverLakes, Pretoria. View prices and book online on Fresha.">
+  <meta name="description" content="Laser hair removal for ladies and gentlemen, laser skin treatments including the Black Diamond facial, laser tattoo and PMU removal at Bloom, SilverLakes, Pretoria. View prices and book online on Fresha.">
   <link rel="icon" href="favicon.svg" type="image/svg+xml">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -30,7 +30,7 @@
         <a href="treatments.html">Treatments</a>
         <div class="nav-sub">
           <a href="laser-hair-removal.html">Laser Hair Removal</a>
-          <a href="black-diamond.html">Black Diamond Facial</a>
+          <a href="skin-treatments.html">Skin Treatments</a>
           <a href="tattoo-removal.html">Tattoo Removal</a>
           <a href="pmu-removal.html">PMU Removal</a>
         </div>
@@ -46,14 +46,76 @@
 
 <main>
 
-  <!-- Hero photo: add images/hero.jpg and it shows behind the dark overlay. -->
-  <section class="hero" data-mark="Smooth" style="--hero-img: url('images/hero.jpg')">
-    <div class="wrap hero-inner">
-      <h1>Laser hair removal<span class="script">where smooth skin begins</span></h1>
-      <p>Gentle, professional laser hair removal for ladies and gentlemen: fewer razors, no more waxing appointments, and lasting results. We also offer the Black Diamond laser facial, laser tattoo and PMU removal, skin treatments and toenail fungus treatment.</p>
-      <div class="actions">
-        <a class="btn js-fresha" href="#" target="_blank" rel="noopener">Book now</a>
-        <a class="btn btn-line" href="treatments.html">Our treatments</a>
+
+  <section class="slider" aria-roledescription="carousel" aria-label="Our treatments">
+    <div class="slides">
+      <article class="slide is-active" aria-roledescription="slide" aria-label="1 of 4: Laser hair removal" data-mark="Smooth">
+        <div class="wrap slide-inner">
+          <div class="slide-text">
+            <p class="eyebrow">Ladies &amp; gents</p>
+            <h1 class="slide-title">Laser hair removal<span class="script">where smooth skin begins</span></h1>
+            <p>Gentle, professional laser hair removal for ladies and gentlemen: fewer razors, no more waxing appointments, and lasting results.</p>
+            <div class="actions">
+              <a class="btn" href="laser-hair-removal.html">Learn more</a>
+              <a class="btn btn-line js-fresha" href="#" target="_blank" rel="noopener">Book now</a>
+            </div>
+          </div>
+        </div>
+        <figure class="slide-photo"><img src="images/slides/hair.jpg" alt="Smooth skin after laser hair removal" onerror="this.onerror=null;this.src='images/studio.webp'"></figure>
+      </article>
+      <article class="slide" aria-roledescription="slide" aria-label="2 of 4: Skin treatments" data-mark="Radiant">
+        <div class="wrap slide-inner">
+          <div class="slide-text">
+            <p class="eyebrow">Black Diamond, Clear Diamond &amp; more</p>
+            <h2 class="slide-title">Skin treatments<span class="script">clear, even, radiant skin</span></h2>
+            <p>Laser facials and treatments for pigmentation, age spots, scars, pores and fine lines, with little to no downtime.</p>
+            <div class="actions">
+              <a class="btn" href="skin-treatments.html">Learn more</a>
+              <a class="btn btn-line js-fresha" href="#" target="_blank" rel="noopener">Book now</a>
+            </div>
+          </div>
+        </div>
+        <figure class="slide-photo"><img src="images/slides/skin.jpg" alt="Glowing skin after a laser skin treatment" loading="lazy" onerror="this.onerror=null;this.src='images/studio.webp'"></figure>
+      </article>
+      <article class="slide" aria-roledescription="slide" aria-label="3 of 4: Tattoo removal" data-mark="Renew">
+        <div class="wrap slide-inner">
+          <div class="slide-text">
+            <p class="eyebrow">Fade or remove</p>
+            <h2 class="slide-title">Tattoo removal<span class="script">a fresh start</span></h2>
+            <p>Fade a tattoo you've outgrown, or lighten it before a cover-up. Priced per session by the size of the tattoo.</p>
+            <div class="actions">
+              <a class="btn" href="tattoo-removal.html">Learn more</a>
+              <a class="btn btn-line js-fresha" href="#" target="_blank" rel="noopener">Book now</a>
+            </div>
+          </div>
+        </div>
+        <figure class="slide-photo"><img src="images/slides/tattoo.jpg" alt="Laser tattoo removal" loading="lazy" onerror="this.onerror=null;this.src='images/studio.webp'"></figure>
+      </article>
+      <article class="slide" aria-roledescription="slide" aria-label="4 of 4: PMU removal" data-mark="Renew">
+        <div class="wrap slide-inner">
+          <div class="slide-text">
+            <p class="eyebrow">Brows, lips &amp; eyeliner</p>
+            <h2 class="slide-title">PMU removal<span class="script">a fresh start for your brows</span></h2>
+            <p>Lighten or remove permanent makeup that has faded to the wrong colour or shape, or simply isn't you anymore.</p>
+            <div class="actions">
+              <a class="btn" href="pmu-removal.html">Learn more</a>
+              <a class="btn btn-line js-fresha" href="#" target="_blank" rel="noopener">Book now</a>
+            </div>
+          </div>
+        </div>
+        <figure class="slide-photo"><img src="images/slides/pmu.jpg" alt="Brows after permanent makeup removal" loading="lazy" onerror="this.onerror=null;this.src='images/studio.webp'"></figure>
+      </article>
+    </div>
+    <div class="wrap slider-ui">
+      <div class="slider-dots" role="group" aria-label="Choose a treatment">
+        <button type="button" aria-label="Show Laser hair removal" aria-current="true"></button>
+        <button type="button" aria-label="Show Skin treatments" aria-current="false"></button>
+        <button type="button" aria-label="Show Tattoo removal" aria-current="false"></button>
+        <button type="button" aria-label="Show PMU removal" aria-current="false"></button>
+      </div>
+      <div class="slider-arrows">
+        <button type="button" class="slider-prev" aria-label="Previous treatment">‹</button>
+        <button type="button" class="slider-next" aria-label="Next treatment">›</button>
       </div>
     </div>
   </section>
@@ -90,11 +152,11 @@
           <p>Smooth skin without razors or waxing, from upper lip to toes. Hair grows back finer and sparser with every session.</p>
           <span class="t-foot"><span data-from="face,arms,body,back,bikini,legs"></span><span class="t-more">Learn more →</span></span>
         </a>
-        <a class="t-card" href="black-diamond.html">
-          <p class="eyebrow">Carbon laser facial</p>
-          <h3>Black Diamond facial</h3>
-          <p>A painless laser facial that leaves skin brighter, smoother and clearer, with no downtime. Perfect before a big event.</p>
-          <span class="t-foot"><span data-from="skin:Black Diamond"></span><span class="t-more">Learn more →</span></span>
+        <a class="t-card" href="skin-treatments.html">
+          <p class="eyebrow">Black Diamond, Clear Diamond &amp; more</p>
+          <h3>Skin treatments</h3>
+          <p>Laser facials and treatments for pigmentation, age spots, scars, pores and fine lines, for clearer, brighter skin.</p>
+          <span class="t-foot"><span data-from="skin"></span><span class="t-more">Learn more →</span></span>
         </a>
         <a class="t-card" href="tattoo-removal.html">
           <p class="eyebrow">Fade or remove</p>

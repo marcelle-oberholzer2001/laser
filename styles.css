@@ -408,7 +408,68 @@ ul.dots li::marker { color: var(--charcoal); }
 .t-foot [data-from] { font-weight: 600; }
 .t-more { font-size: .72rem; font-weight: 600; letter-spacing: .12em; text-transform: uppercase; white-space: nowrap; }
 .t-card:hover .t-more { text-decoration: underline; }
-.t-cards.small { grid-template-columns: repeat(auto-fit, minmax(min(320px, 100%), 1fr)); }
+.t-cards.small { grid-template-columns: repeat(auto-fill, minmax(min(320px, 100%), 1fr)); }
+.t-cards.skin { grid-template-columns: repeat(auto-fill, minmax(min(300px, 100%), 1fr)); }
+.t-cards.skin h3 { font-size: 1.5rem; }
+article.t-card:hover { transform: none; border-color: var(--line); }
+
+/* ── Home slideshow ─────────────────────────────────────────
+   Slides sit on top of each other and cross-fade. Text on the left over sand,
+   photo on the right fading into the sand. */
+.slider { position: relative; overflow: hidden; background: var(--greige); }
+.slides { display: grid; }
+.slide {
+  grid-area: 1 / 1; position: relative; display: flex; align-items: center;
+  min-height: min(78vh, 680px); padding: 4rem 0 6.5rem;
+  opacity: 0; visibility: hidden; transition: opacity .9s ease, visibility 0s linear .9s;
+}
+.slide.is-active { opacity: 1; visibility: visible; z-index: 1; transition: opacity .9s ease; }
+.slide-inner { position: relative; z-index: 2; }
+.slide-text { max-width: 540px; }
+.slide-text > p:not(.eyebrow) { color: var(--muted); font-size: 1.05rem; max-width: 470px; }
+.slide-title { font-size: clamp(2.6rem, 6.4vw, 4.6rem); font-weight: 400; text-transform: uppercase; letter-spacing: .03em; }
+.slide-photo { position: absolute; top: 0; right: 0; bottom: 0; width: 54%; margin: 0; overflow: hidden; background: linear-gradient(135deg, #e6dacd, #cdb9a7); }
+.slide-photo img { width: 100%; height: 100%; object-fit: cover; display: block; transform: scale(1.06); transition: transform 7s ease-out; }
+.slide.is-active .slide-photo img { transform: scale(1); }
+.slide-photo::before {
+  content: ""; position: absolute; inset: 0 auto 0 0; width: 45%; z-index: 1;
+  background: linear-gradient(90deg, var(--greige), rgba(236, 227, 216, 0));
+}
+.slide[data-mark]::after {
+  content: attr(data-mark); position: absolute; right: -.04em; bottom: -.2em; z-index: 1; pointer-events: none; white-space: nowrap;
+  font: 400 clamp(6rem, 17vw, 14rem)/1 var(--serif); text-transform: uppercase; letter-spacing: .02em;
+  color: rgba(255, 252, 248, .55);
+}
+.slider-ui {
+  position: absolute; left: 0; right: 0; bottom: 1.8rem; z-index: 3;
+  display: flex; justify-content: space-between; align-items: center; pointer-events: none;
+}
+.slider-ui > * { pointer-events: auto; }
+.slider-dots { display: flex; gap: .5rem; }
+.slider-dots button { width: 34px; padding: 12px 0; background: none; border: 0; cursor: pointer; transition: width .3s; }
+.slider-dots button::before { content: ""; display: block; height: 3px; border-radius: 3px; background: rgba(43, 33, 30, .22); transition: background .3s; }
+.slider-dots button[aria-current="true"] { width: 56px; }
+.slider-dots button[aria-current="true"]::before { background: var(--accent); }
+.slider-arrows { display: flex; gap: .6rem; }
+.slider-arrows button {
+  width: 48px; height: 48px; border-radius: 50%; border: 1px solid rgba(43, 33, 30, .5);
+  background: rgba(255, 252, 248, .75); color: var(--ink); font: 300 1.6rem/1 var(--sans); cursor: pointer;
+  display: grid; place-items: center; padding: 0 0 .15em; transition: background .2s, color .2s;
+}
+.slider-arrows button:hover { background: var(--charcoal); color: var(--white); border-color: var(--charcoal); }
+@media (max-width: 860px) {
+  /* Phones: photo on top, text underneath */
+  .slide { flex-direction: column; align-items: stretch; min-height: 0; padding: 0 0 5.5rem; }
+  .slide-photo { position: relative; order: -1; width: 100%; height: 44vh; min-height: 240px; }
+  .slide-photo::before { inset: auto 0 0 0; width: auto; height: 40%; background: linear-gradient(0deg, var(--greige), rgba(236, 227, 216, 0)); }
+  .slide-inner { padding-top: 1.4rem; }
+  .slide[data-mark]::after { font-size: clamp(4.5rem, 24vw, 7rem); bottom: auto; top: calc(44vh - .9em); }
+  .slider-ui { bottom: 1.2rem; }
+  .slider-arrows button { width: 42px; height: 42px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .slide, .slide.is-active, .slide-photo img { transition: none; }
+}
 .t-cards.small .t-card h3 { font-size: 1.3rem; }
 
 /* How-it-works steps */
