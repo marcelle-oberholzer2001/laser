@@ -145,8 +145,7 @@ p { margin: 0 0 1em; }
   .nav-sub a { padding: .8rem 0; font-size: .8rem; color: var(--muted); }
 }
 
-/* Hero — soft sand banner. A photo (images/hero.jpg) shows on the right, fading into the sand.
-   data-mark="…" adds a large faded word in the background. */
+/* Hero — soft sand banner at the top of each page. */
 .hero {
   --hero-img: none;
   position: relative; overflow: hidden; color: var(--ink);
@@ -157,16 +156,10 @@ p { margin: 0 0 1em; }
     radial-gradient(ellipse 70% 90% at 85% 30%, #f5eee6 0%, var(--greige) 70%);
   padding: 5rem 0;
 }
-.hero[data-mark]::after {
-  content: attr(data-mark); position: absolute; right: -.04em; bottom: -.2em; pointer-events: none; white-space: nowrap;
-  font: 400 clamp(6rem, 19vw, 15rem)/1 var(--serif); text-transform: uppercase; letter-spacing: .02em;
-  color: rgba(255, 252, 248, .7);
-}
 .hero-inner { position: relative; z-index: 1; max-width: 1200px; }
 /* Smaller banner at the top of every page except Home */
 .hero.page-hero { min-height: 0; padding: clamp(3.2rem, 7vw, 5.5rem) 0; }
 .page-hero h1 { max-width: 20ch; font-size: clamp(2.4rem, 5.4vw, 3.8rem); }
-.page-hero[data-mark]::after { font-size: clamp(5rem, 14vw, 11rem); }
 .crumbs { font-size: .72rem; letter-spacing: .16em; text-transform: uppercase; color: var(--muted); margin-bottom: 1.2rem; }
 .crumbs a { text-decoration: none; }
 .crumbs a:hover { color: var(--ink); text-decoration: underline; }
