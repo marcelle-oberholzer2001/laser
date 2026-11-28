@@ -1,6 +1,18 @@
 # Laser at Bloom
 
-One-page static site for Laser at Bloom (laser hair removal, tattoo & PMU removal, skin and toenail treatments; SilverLakes, Pretoria). Bookings go to Bloom's Fresha page.
+Static site for Laser at Bloom (laser hair removal, tattoo & PMU removal, skin and toenail treatments; SilverLakes, Pretoria). Bookings go to Bloom's Fresha page.
+
+## Pages
+
+| File | Page |
+|---|---|
+| `index.html` | Home: intro, treatment cards, reviews, booking |
+| `treatments.html` | Treatments overview (cards linking to each treatment) |
+| `laser-hair-removal.html`, `black-diamond.html`, `tattoo-removal.html`, `pmu-removal.html` | One page per treatment, under "Treatments" in the menu |
+| `pricelist.html` | All prices (tabs) and the package builder |
+| `aftercare.html`, `faq.html`, `contact.html` | Aftercare, FAQ, contact and map |
+
+The header (menu) and footer are copied into every page, so a menu change has to be made in each `.html` file. Prices on the treatment pages and cards ("From R…") are read from `site-data.js`, so they never need editing in the HTML. Links such as `pricelist.html#tattoo` or `aftercare.html#skin` open that tab directly.
 
 ## Editing
 
@@ -33,7 +45,7 @@ Both live in `site-data.js`; each has an example line to copy. Until something i
   `{ name: "Anna M.", treatment: "Full Legs", stars: 5, text: "..." },`
   If the review text contains a double quote ("), put a backslash before it (\").
 
-> **Before launch:** the reviews currently in `REVIEWS` are design samples (`sample: true`, shown with a "Sample" tag). Delete them all before the site goes live. Also fill in the yellow "To fill in" FAQ answers in `index.html` (search for `class="todo"`).
+> **Before launch:** the reviews currently in `REVIEWS` are design samples (`sample: true`, shown with a "Sample" tag). Delete them all before the site goes live. Also fill in the yellow "To fill in" FAQ answers in `faq.html` (search for `class="todo"`).
 
 ### Discounts
 

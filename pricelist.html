@@ -1,0 +1,146 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Pricelist — Laser Hair Removal, Tattoo &amp; PMU Removal and Skin Treatments | Laser at Bloom</title>
+  <meta name="description" content="Prices for every laser treatment at Laser at Bloom, SilverLakes, Pretoria: laser hair removal for ladies and gents, packages, tattoo and PMU removal, toenail fungus and skin treatments.">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Young+Serif&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+<a class="announce" href="pricelist.html">Save up to <span class="js-max">45</span>% with packages &amp; prepaid courses <strong>| See prices</strong></a>
+
+<header class="site-header" id="top">
+  <div class="wrap header-inner">
+    <a href="index.html" class="brand" aria-label="Laser at Bloom, home">
+      <span class="brand-top"><span class="brand-small">Laser at</span> BLOOM</span>
+      <span class="brand-sub">SilverLakes · Pretoria</span>
+    </a>
+    <button class="nav-toggle" aria-expanded="false" aria-controls="site-nav" aria-label="Menu">
+      <span></span><span></span>
+    </button>
+    <nav class="site-nav" id="site-nav">
+      <a href="index.html">Home</a>
+      <div class="nav-drop">
+        <a href="treatments.html">Treatments</a>
+        <div class="nav-sub">
+          <a href="laser-hair-removal.html">Laser Hair Removal</a>
+          <a href="black-diamond.html">Black Diamond Facial</a>
+          <a href="tattoo-removal.html">Tattoo Removal</a>
+          <a href="pmu-removal.html">PMU Removal</a>
+        </div>
+      </div>
+      <a href="pricelist.html" aria-current="page">Pricelist</a>
+      <a href="aftercare.html">Aftercare</a>
+      <a href="faq.html">FAQ</a>
+      <a href="contact.html">Contact Us</a>
+      <a class="js-fresha" href="#" target="_blank" rel="noopener">Book Now</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+
+  <section class="hero page-hero">
+    <div class="wrap hero-inner">
+      <h1>Pricelist</h1>
+      <p>Every laser treatment we offer, in one place. Save up to <span class="js-max">45</span>% on laser hair removal with packages and prepaid courses.</p>
+      <div class="actions">
+        <a class="btn js-fresha" href="#" target="_blank" rel="noopener">Book now</a>
+        <a class="btn btn-ghost" href="#build">Build your package</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="section light" id="prices">
+    <div class="wrap">
+      <p class="eyebrow">Treatments &amp; prices</p>
+      <h2>All treatments</h2>
+      <p class="section-intro">Laser hair removal works best as a course of sessions. Prepay a course in one payment and save up to <span class="js-course-max">10</span>% extra. Choose a course length to see your per-session price. Tattoo removal, PMU removal, toenail fungus and skin treatments (including the Black Diamond facial) have their own tabs below.</p>
+
+      <div class="course-box">
+        <p class="course-label">Course length</p>
+        <div class="course-seg" aria-label="Course length"></div>
+        <p class="course-note" id="course-note" aria-live="polite"></p>
+      </div>
+
+      <div class="tabs" role="tablist" aria-label="Treatment areas" id="price-tabs"></div>
+      <div id="price-panels"></div>
+
+      <p class="note">A dash (—) means the treatment isn't offered for that client. Courses are paid upfront in one payment. Area and course discounts combine, for up to <span class="js-max">32</span>% off in total, and prices are rounded to the nearest R10. Not sure what you need? Book a consultation and we'll help you plan.</p>
+    </div>
+  </section>
+
+  <section class="section greige" id="build">
+    <div class="wrap">
+      <p class="eyebrow">Build your own package</p>
+      <h2>More areas, bigger savings</h2>
+      <p class="section-intro">Can't find the combination you want? Treat any areas together in one visit and the discount grows with every area you add. Prepay a course on top and save even more, up to <span class="js-max">32</span>% in total. Use the calculator below to see your price, then book on Fresha.</p>
+
+      <ol class="ladder" id="ladder"></ol>
+
+      <div class="builder">
+        <div class="builder-pick">
+          <div class="seg" role="radiogroup" aria-label="Prices for">
+            <label><input type="radio" name="who" value="w" checked> Ladies</label>
+            <label><input type="radio" name="who" value="m"> Gents</label>
+          </div>
+          <div class="course-box compact">
+            <p class="course-label">Course length</p>
+            <div class="course-seg" aria-label="Course length"></div>
+          </div>
+          <div id="builder-groups"></div>
+        </div>
+
+        <aside class="builder-sum" id="builder-sum" aria-live="polite">
+          <h3>Your package</h3>
+          <ul class="sum-list" id="sum-list"></ul>
+          <dl class="sum-lines">
+            <dt>Areas</dt><dd id="sum-count">0</dd>
+            <dt>Normal price</dt><dd id="sum-sub">R 0</dd>
+            <dt>Area discount</dt><dd id="sum-disc">—</dd>
+            <dt>Course</dt><dd id="sum-course">Single session</dd>
+            <dt>Total discount</dt><dd id="sum-all">—</dd>
+          </dl>
+          <div class="sum-total"><span id="sum-total-label">You pay per session</span><strong id="sum-total">R 0</strong></div>
+          <p class="sum-per" id="sum-per-row" hidden>That's <strong id="sum-per">R 0</strong> per session</p>
+          <p class="sum-hint" id="sum-hint">Choose two or more areas to unlock a discount.</p>
+          <p class="sum-notice"><strong>Price guide only.</strong> Your selection isn't sent to Fresha, so please choose your areas again when you book. Courses are paid upfront in one payment.</p>
+          <a class="btn btn-block js-fresha" href="#" target="_blank" rel="noopener">Book on Fresha</a>
+          <button type="button" class="link-btn" id="sum-clear">Clear selection</button>
+        </aside>
+      </div>
+
+      <a class="sum-bar" id="sum-bar" href="#builder-sum" hidden>
+        <span id="sum-bar-text"></span><span>View total ↓</span>
+      </a>
+
+      <p class="note">Package prices are rounded to the nearest R10 and confirmed at your appointment. Overlapping areas (for example Full Legs and Lower Legs) only count once.</p>
+    </div>
+  </section>
+
+</main>
+
+<footer class="site-footer">
+  <div class="wrap footer-inner">
+    <span class="footer-brand"><span class="brand-small">Laser at</span> BLOOM</span>
+    <nav class="footer-nav" aria-label="Footer">
+      <a href="treatments.html">Treatments</a>
+      <a href="pricelist.html">Pricelist</a>
+      <a href="aftercare.html">Aftercare</a>
+      <a href="faq.html">FAQ</a>
+      <a href="contact.html">Contact Us</a>
+    </nav>
+    <span>© <span id="year"></span> Laser at Bloom · Cancellations require 24 hours' notice.</span>
+  </div>
+</footer>
+
+<script src="site-data.js"></script>
+<script src="main.js"></script>
+</body>
+</html>
