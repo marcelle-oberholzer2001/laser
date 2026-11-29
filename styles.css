@@ -192,9 +192,9 @@ p { margin: 0 0 1em; }
 .photo img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
 .photo figcaption { font-size: .72rem; letter-spacing: .2em; text-transform: uppercase; color: rgba(43, 43, 43, .6); }
 
-ul.dots { padding-left: 1.2em; margin: 0; }
-ul.dots li { margin-bottom: .45em; }
-ul.dots li::marker { color: var(--charcoal); }
+ul.dots, ol.dots { padding-left: 1.2em; margin: 0; }
+ul.dots li, ol.dots li { margin-bottom: .45em; }
+ul.dots li::marker, ol.dots li::marker { color: var(--charcoal); }
 
 /* Generic sections */
 .section { padding: clamp(3.5rem, 8vw, 6rem) 0; }
@@ -202,7 +202,7 @@ ul.dots li::marker { color: var(--charcoal); }
 .cards { display: grid; gap: 1.4rem; margin-top: 2rem; }
 .cards.two { grid-template-columns: repeat(auto-fit, minmax(min(320px, 100%), 1fr)); }
 .card { background: var(--white); border: 1px solid var(--line); padding: 2rem 1.8rem; }
-.card ul.dots { color: var(--muted); }
+.card ul.dots, .card ol.dots { color: var(--muted); }
 .card h3 { text-transform: uppercase; font: 600 .95rem var(--sans); letter-spacing: .08em; }
 
 
