@@ -8,7 +8,7 @@ Static site for Laser at Bloom (laser hair removal, tattoo & PMU removal, skin a
 |---|---|
 | `index.html` | Home: treatment slideshow, intro, treatment cards, reviews, booking |
 | `treatments.html` | Treatments overview (cards linking to each treatment) |
-| `laser-hair-removal.html`, `skin-treatments.html`, `tattoo-removal.html`, `pmu-removal.html` | One page per treatment, under "Treatments" in the menu |
+| `laser-hair-removal.html`, `skin-treatments.html`, `tattoo-removal.html`, `pmu-removal.html`, `toenail-fungus-removal.html` | One page per treatment, under "Treatments" in the menu |
 | `pricelist.html` | All prices (tabs) and the package builder |
 | `aftercare.html`, `faq.html`, `contact.html` | Aftercare, FAQ, contact and map |
 

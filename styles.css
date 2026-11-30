@@ -385,7 +385,7 @@ ul.dots li::marker, ol.dots li::marker { color: var(--charcoal); }
 .bd-intro .section-intro + .section-intro { margin-top: -.2rem; }
 
 /* Treatment cards (Home and Treatments pages) */
-.t-cards { display: grid; gap: 1.4rem; margin-top: 2rem; grid-template-columns: repeat(auto-fit, minmax(min(250px, 100%), 1fr)); }
+.t-cards { display: grid; gap: 1.4rem; margin-top: 2rem; grid-template-columns: repeat(auto-fit, minmax(min(300px, 100%), 1fr)); }
 .t-card {
   display: flex; flex-direction: column; background: var(--white); border: 1px solid var(--line);
   padding: 2rem 1.8rem 1.4rem; text-decoration: none; color: inherit; transition: border-color .2s, transform .2s;
