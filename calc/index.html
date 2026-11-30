@@ -5,40 +5,61 @@
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <title>Laser Prices</title>
   <meta name="robots" content="noindex">
-  <meta name="theme-color" content="#231f20">
+  <meta name="theme-color" content="#f7f2ec">
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="mobile-web-app-capable" content="yes">
-  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-status-bar-style" content="default">
   <meta name="apple-mobile-web-app-title" content="Laser Prices">
   <link rel="manifest" href="manifest.webmanifest">
   <link rel="icon" href="icon-512.png" type="image/png">
   <link rel="apple-touch-icon" href="icon-180.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600&family=Jost:wght@300;400;500;600&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="calc.css">
 </head>
 <body>
   <header class="top">
-    <h1>Laser Prices</h1>
-    <button type="button" id="clear" class="link">Clear</button>
+    <div class="brand">
+      <span class="brand-top"><span class="brand-small">Laser at</span> BLOOM</span>
+      <span class="brand-sub">Price calculator</span>
+    </div>
+    <button type="button" id="clear" class="clear">Clear</button>
   </header>
 
   <main>
-    <section class="block">
-      <h2>Client</h2>
-      <div class="seg two" id="who">
-        <button type="button" data-g="w" aria-pressed="true">Female</button>
-        <button type="button" data-g="m" aria-pressed="false">Male</button>
-      </div>
-    </section>
+    <div class="tabs" id="mode" role="group" aria-label="Treatment">
+      <button type="button" data-mode="hair" aria-pressed="true">Hair removal</button>
+      <button type="button" data-mode="other" aria-pressed="false">Other treatments</button>
+    </div>
 
-    <section class="block">
-      <h2>Sessions</h2>
-      <div class="seg" id="course"></div>
-    </section>
+    <div id="hair">
+      <section class="block">
+        <h2>Client</h2>
+        <div class="seg two" id="who">
+          <button type="button" data-g="w" aria-pressed="true">Female</button>
+          <button type="button" data-g="m" aria-pressed="false">Male</button>
+        </div>
+      </section>
 
-    <section class="block">
-      <h2>Areas</h2>
-      <div id="groups"></div>
-    </section>
+      <section class="block">
+        <h2>Sessions</h2>
+        <div class="seg" id="course"></div>
+      </section>
+
+      <section class="block">
+        <h2>Areas</h2>
+        <div id="groups"></div>
+      </section>
+    </div>
+
+    <div id="other" hidden>
+      <section class="block">
+        <h2>Treatments</h2>
+        <p class="hint-text">Tap + for each treatment, nail or session. These prices have no package or course discounts.</p>
+        <div id="other-groups"></div>
+      </section>
+    </div>
   </main>
 
   <footer class="total" id="total">
