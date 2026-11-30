@@ -43,6 +43,20 @@ const BLACK_DIAMOND_RESULTS = [
   { area: "Fine lines & wrinkles", before: BD + "fine-lines-1-before.jpg", after: BD + "fine-lines-1-after.jpg" },
 ];
 
+// Clear Diamond Laser Treatment™ before & after photos (from the SL Lasers™ Clear Diamond pamphlet).
+// `sessions` is the number of treatments; leave it out when the pamphlet doesn't say.
+const CD = "images/results/clear-diamond/";
+const CLEAR_DIAMOND_RESULTS = [
+  { area: "Age spots", before: CD + "result-4-before.jpg", after: CD + "result-4-after.jpg" },
+  { area: "Age spot", sessions: 1, before: CD + "result-6-before.jpg", after: CD + "result-6-after.jpg" },
+  { area: "Pigmentation", sessions: 1, before: CD + "result-3-before.jpg", after: CD + "result-3-after.jpg" },
+  { area: "Pigmentation", before: CD + "result-5-before.jpg", after: CD + "result-5-after.jpg" },
+  { area: "Pigmentation & texture", sessions: 1, before: CD + "result-8-before.jpg", after: CD + "result-8-after.jpg" },
+  { area: "Sun damage", before: CD + "result-1-before.jpg", after: CD + "result-1-after.jpg" },
+  { area: "Sun damage", before: CD + "result-2-before.jpg", after: CD + "result-2-after.jpg" },
+  { area: "Sun damage", before: CD + "result-7-before.jpg", after: CD + "result-7-after.jpg" },
+];
+
 // Client reviews, copied from real client feedback (with their permission).
 // While this list is empty the site shows "coming soon" placeholders.
 // SAMPLE reviews below are for previewing the design only (they show a "Sample" tag).

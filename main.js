@@ -419,19 +419,23 @@
       .join("");
   }
 
-  // Black Diamond Laser Treatment™ results
-  if ($("#bd-results")) {
-    $("#bd-results").innerHTML = BLACK_DIAMOND_RESULTS
+  // Black Diamond and Clear Diamond Laser Treatment™ results
+  const treatmentResults = (el, list, name) => {
+    if (!el) return;
+    const n = (s) => `${s} treatment${s === 1 ? "" : "s"}`;
+    el.innerHTML = list
       .map((r) => `
         <article class="result">
           <div class="ba">
-            ${shot(r.before, "Before", `${r.area} before the Black Diamond Laser Treatment`)}
-            ${shot(r.after, "After", `${r.area} after ${r.sessions ? `${r.sessions} treatments` : "treatment"}`)}
+            ${shot(r.before, "Before", `${r.area} before the ${name}`)}
+            ${shot(r.after, "After", `${r.area} after ${r.sessions ? n(r.sessions) : "treatment"}`)}
           </div>
-          <p class="result-cap"><strong>${esc(r.area)}</strong>${r.sessions ? ` · after ${esc(r.sessions)} treatments` : ""}</p>
+          <p class="result-cap"><strong>${esc(r.area)}</strong>${r.sessions ? ` · after ${esc(n(r.sessions))}` : ""}</p>
         </article>`)
       .join("");
-  }
+  };
+  treatmentResults($("#bd-results"), BLACK_DIAMOND_RESULTS, "Black Diamond Laser Treatment");
+  treatmentResults($("#cd-results"), CLEAR_DIAMOND_RESULTS, "Clear Diamond Laser Treatment");
 
   // ── Reviews (home page) ─────────────────────────────────────
   if ($("#reviews-grid")) {
