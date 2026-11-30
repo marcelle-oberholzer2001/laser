@@ -508,6 +508,7 @@ article.t-card:hover { transform: none; border-color: var(--line); }
 }
 .faq details[open] summary::after { transform: translateY(-50%) rotate(45deg); }
 .faq details p { color: var(--muted); padding-right: 2rem; }
+.faq details ul.dots { color: var(--muted); margin: -.3rem 0 1em; padding-right: 2rem; }
 .faq details a { color: var(--ink); }
 /* Placeholder text still to be filled in — remove before launch */
 .todo { background: #fff3c4; color: #6b5300; padding: .1em .35em; font-weight: 500; }
