@@ -413,7 +413,10 @@ article.t-card:hover { transform: none; border-color: var(--line); }
 .slides { display: grid; }
 .slide {
   grid-area: 1 / 1; position: relative; display: flex; align-items: center;
-  min-height: min(78vh, 680px); padding: 4rem 0 6.5rem;
+  /* Fills the screen under the announcement bar (~40px) and header (92px),
+     so the next section only shows once you scroll. */
+  min-height: max(560px, calc(100vh - 132px)); min-height: max(560px, calc(100svh - 132px));
+  padding: 4rem 0 6.5rem;
   opacity: 0; visibility: hidden; transition: opacity 1.4s ease-in-out, visibility 0s linear 1.4s;
 }
 .slide.is-active { opacity: 1; visibility: visible; z-index: 1; transition: opacity 1.4s ease-in-out; }
@@ -428,6 +431,11 @@ article.t-card:hover { transform: none; border-color: var(--line); }
 .slide-photo::before {
   content: ""; position: absolute; inset: 0; z-index: 1;
   background: linear-gradient(90deg, var(--greige) 0%, rgba(236, 227, 216, .85) 18%, rgba(236, 227, 216, .45) 38%, rgba(236, 227, 216, .12) 60%, rgba(236, 227, 216, 0) 80%);
+}
+/* …and a soft fade along the bottom, so there's no hard edge where the next section starts */
+.slide-photo::after {
+  content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 22%; z-index: 1;
+  background: linear-gradient(0deg, var(--greige) 0%, rgba(236, 227, 216, .55) 40%, rgba(236, 227, 216, 0) 100%);
 }
 .slider-ui {
   position: absolute; left: 0; right: 0; bottom: 1.8rem; z-index: 3;
@@ -451,6 +459,7 @@ article.t-card:hover { transform: none; border-color: var(--line); }
   .slide { flex-direction: column; align-items: stretch; min-height: 0; padding: 0 0 5.5rem; }
   .slide-photo { position: relative; order: -1; width: 100%; height: 44vh; min-height: 240px; }
   .slide-photo::before { background: linear-gradient(0deg, var(--greige) 0%, rgba(236, 227, 216, .6) 22%, rgba(236, 227, 216, 0) 55%); }
+  .slide-photo::after { display: none; }
   .slide-inner { padding-top: 1.2rem; }
   .slider-ui { bottom: 1.2rem; }
   .slider-arrows button { width: 42px; height: 42px; }
