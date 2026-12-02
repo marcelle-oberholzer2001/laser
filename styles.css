@@ -549,3 +549,34 @@ article.t-card:hover { transform: none; border-color: var(--line); }
 .footer-nav { display: flex; flex-wrap: wrap; gap: .4rem 1.4rem; }
 .footer-nav a { text-decoration: none; text-transform: uppercase; letter-spacing: .06em; font-size: .76rem; }
 .footer-nav a:hover { color: var(--white); }
+
+/* ── Laser vs IPL (laser hair removal page) ───────────────── */
+.sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+.vs-pics { display: grid; grid-template-columns: 1fr 1fr; gap: 1.4rem; margin: 2rem 0; }
+.vs-pics figure { margin: 0; background: var(--light); border: 1px solid var(--line); padding: 1.4rem 1.4rem 1.2rem; }
+.vs-pics svg { display: block; width: 100%; max-width: 360px; height: auto; margin: 0 auto 1rem; }
+.vs-pics figcaption { color: var(--muted); font-size: .95rem; }
+.vs-pics figcaption strong { display: block; font: 500 1.6rem/1.2 var(--serif); color: var(--ink); margin-bottom: .2rem; }
+.vs-table-wrap { overflow-x: auto; }
+.vs-table { width: 100%; border-collapse: collapse; background: var(--white); border: 1px solid var(--line); font-size: .95rem; }
+.vs-table th, .vs-table td { padding: .95rem 1.1rem; text-align: left; vertical-align: top; border-bottom: 1px solid var(--line); }
+.vs-table thead th { font: 600 .74rem/1.3 var(--sans); letter-spacing: .12em; text-transform: uppercase; color: var(--muted); background: var(--light); }
+.vs-table tbody th { font: 500 1.15rem/1.25 var(--serif); width: 22%; }
+.vs-table td { color: var(--muted); }
+.vs-table .ours { background: var(--accent-soft); color: var(--ink); }
+.vs-table thead .ours { background: var(--accent); color: var(--white); }
+.vs-tell { margin-top: 2rem; background: var(--greige); padding: 1.8rem; }
+.vs-tell h3 { font-size: 1.6rem; }
+.vs-tell p { margin: 1em 0 0; }
+@media (max-width: 700px) {
+  .vs-pics { grid-template-columns: 1fr; }
+  /* Phones: each row becomes a small card, IPL then ours */
+  .vs-table thead { display: none; }
+  .vs-table, .vs-table tbody, .vs-table tr, .vs-table th, .vs-table td { display: block; width: auto; }
+  .vs-table tr { border-bottom: 1px solid var(--line); }
+  .vs-table tbody th { border: 0; padding-bottom: .3rem; width: auto; }
+  .vs-table td { border: 0; padding-top: .5rem; padding-bottom: .5rem; }
+  .vs-table td::before { display: block; font: 600 .68rem/1.3 var(--sans); letter-spacing: .12em; text-transform: uppercase; margin-bottom: .15rem; }
+  .vs-table td:not(.ours)::before { content: "IPL"; color: var(--muted); }
+  .vs-table td.ours::before { content: "Our diode laser"; color: var(--accent); }
+}
