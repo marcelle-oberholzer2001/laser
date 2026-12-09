@@ -92,9 +92,18 @@ p { margin: 0 0 1em; }
 .site-header { position: sticky; top: 0; z-index: 30; background: var(--light); color: var(--ink); border-bottom: 1px solid var(--line); }
 .header-inner { display: flex; align-items: center; justify-content: space-between; height: 92px; }
 .brand { display: inline-flex; flex-direction: column; align-items: center; text-decoration: none; color: var(--ink); }
-.brand-top { font: 500 1.8rem/1 var(--serif); letter-spacing: .14em; padding: 0 .4rem .4rem; border-bottom: 1px solid rgba(43, 33, 30, .45); }
-.brand-small { font-size: .58em; letter-spacing: .14em; text-transform: uppercase; }
-.brand-sub { font-size: .64rem; letter-spacing: .32em; text-transform: uppercase; padding-top: .45rem; color: var(--muted); }
+/* Logo: "BLOOM" is the lettering from Bloom's own logo (images/logo/bloom-wordmark.png), used as a mask
+   so it takes the text colour. Like the salon logo, a rule sits under it with small spaced capitals. */
+.brand-small { font: 500 .6rem/1 var(--sans); letter-spacing: .42em; padding-left: .42em; text-transform: uppercase; margin-bottom: .35rem; }
+.brand-word {
+  display: block; width: 150px; aspect-ratio: 800 / 214; background: currentColor;
+  -webkit-mask: url(images/logo/bloom-wordmark.png) center / contain no-repeat;
+  mask: url(images/logo/bloom-wordmark.png) center / contain no-repeat;
+}
+.brand-sub {
+  align-self: stretch; text-align: center; margin-top: .45rem; padding-top: .4rem; border-top: 1px solid currentColor;
+  font-size: .52rem; letter-spacing: .24em; text-transform: uppercase; white-space: nowrap;
+}
 
 .site-nav { display: flex; align-items: center; gap: clamp(1rem, 1.6vw, 1.8rem); }
 .site-nav a {
@@ -121,7 +130,9 @@ p { margin: 0 0 1em; }
 
 @media (max-width: 1120px) {
   .header-inner { height: 76px; }
-  .brand-top { font-size: 1.35rem; }
+  .brand-word { width: 118px; }
+  .brand-small { font-size: .52rem; margin-bottom: .28rem; }
+  .brand-sub { font-size: .46rem; margin-top: .35rem; padding-top: .32rem; }
   .nav-toggle {
     display: flex; flex-direction: column; justify-content: center; gap: 7px;
     width: 44px; height: 44px; background: none; border: 0; cursor: pointer; padding: 10px;
@@ -545,7 +556,9 @@ article.t-card:hover { transform: none; border-color: var(--line); }
 /* Footer */
 .site-footer { background: var(--charcoal); color: rgba(255, 255, 255, .7); font-size: .82rem; padding: 2rem 0; }
 .footer-inner { display: flex; justify-content: space-between; align-items: center; gap: 1rem; flex-wrap: wrap; }
-.footer-brand { font: 400 1.2rem var(--serif); letter-spacing: .14em; color: var(--white); }
+.footer-brand { color: var(--white); }
+.footer-brand .brand-word { width: 110px; }
+.footer-brand .brand-small { font-size: .5rem; }
 .footer-nav { display: flex; flex-wrap: wrap; gap: .4rem 1.4rem; }
 .footer-nav a { text-decoration: none; text-transform: uppercase; letter-spacing: .06em; font-size: .76rem; }
 .footer-nav a:hover { color: var(--white); }

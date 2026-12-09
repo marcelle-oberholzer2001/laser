@@ -34,9 +34,17 @@ button { font: inherit; color: inherit; cursor: pointer; }
   background: var(--light); border-bottom: 1px solid var(--line);
 }
 .brand { display: inline-flex; flex-direction: column; align-items: center; }
-.brand-top { font: 500 1.35rem/1 var(--serif); letter-spacing: .14em; padding: 0 .4rem .35rem; border-bottom: 1px solid rgba(43, 33, 30, .45); }
-.brand-small { font-size: .58em; letter-spacing: .14em; text-transform: uppercase; }
-.brand-sub { font-size: .6rem; letter-spacing: .3em; text-transform: uppercase; padding-top: .4rem; color: var(--muted); }
+/* "BLOOM" is the lettering from Bloom's own logo, like the website header */
+.brand-small { font: 500 .52rem/1 var(--sans); letter-spacing: .42em; padding-left: .42em; text-transform: uppercase; margin-bottom: .28rem; }
+.brand-word {
+  display: block; width: 112px; aspect-ratio: 800 / 214; background: currentColor;
+  -webkit-mask: url(../images/logo/bloom-wordmark.png) center / contain no-repeat;
+  mask: url(../images/logo/bloom-wordmark.png) center / contain no-repeat;
+}
+.brand-sub {
+  align-self: stretch; text-align: center; margin-top: .35rem; padding-top: .32rem; border-top: 1px solid currentColor;
+  font-size: .5rem; letter-spacing: .24em; text-transform: uppercase; white-space: nowrap;
+}
 .clear {
   background: transparent; border: 1px solid var(--charcoal); border-radius: 999px;
   padding: .55em 1.2em; font: 500 .72rem/1 var(--sans); letter-spacing: .16em; text-transform: uppercase;
